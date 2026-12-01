@@ -21,3 +21,9 @@ This repository contains code and data for an analysis comparing numerical catch
 │   ├── Output structure.docx   # Additional description of output files
 │   └── *.rda                   # Model fits and predictions for models fit to subsets of data
 └── plots/                      # Figures, tables, and model diagnostic plots
+```
+
+## References
+
+Goddard, P.D., 1997. The effects of tow duration and subsampling on CPUE, species composition and length distributions of bottom trawl survey catches. University of Washington. [Link](https://digital.lib.washington.edu/researchworks/handle/1773/5398)
+Somerton, D.A., Otto, R.S., Syrjala, S.E., 2002. Can changes in tow duration on bottom trawl surveys lead to changes in CPUE and mean size? Fish. Res. 55, 63–70. DOI: [10.1016/S0165-7836(01)00293-4](https://doi.org/10.1016/S0165-7836(01)00293-4)
