@@ -6,17 +6,18 @@ library(ggplot2)
 library(dplyr)
 library(here)
 
+
 # Somerton's archived data
 
 somerton_catch <-
   rbind(
-    read.table(file = here::here("analysis", "somerton_2002", "data", "Cb2.txt"),
+    read.table(file = here::here("data", "Cb2.txt"),
                header = TRUE, na.strings = ".") |>
       dplyr::mutate(SPECIES_CODE = 68560),
-    read.table(file = here::here("analysis", "somerton_2002", "data", "Co2.txt"),
+    read.table(file = here::here("data", "Co2.txt"),
                header = TRUE, na.strings = ".") |>
       dplyr::mutate(SPECIES_CODE = 68580),
-    read.table(file = here::here("analysis", "somerton_2002", "data", "RK2.txt"),
+    read.table(file = here::here("data", "RK2.txt"),
                header = TRUE, na.strings = ".") |>
       dplyr::mutate(SPECIES_CODE = 69322)
   ) |>
@@ -58,7 +59,7 @@ cpue_1998 <-
     common_name = sratio::species_code_label(SPECIES_CODE, type = "common_name")) |>
   dplyr::filter(CPUE_NO_KM2_15 > 0, CPUE_NO_KM2_30 > 0)
 
-saveRDS(object = cpue_1998, file = here::here("analysis", "somerton_2002", "data", "cpue_1998.rds"))
+saveRDS(object = cpue_1998, file = here::here("data", "cpue_1998.rds"))
 
 
 # 1995 + 2021-2024 experiments
@@ -95,4 +96,4 @@ cpue_other <-
     common_name = sratio::species_code_label(SPECIES_CODE, type = "common_name")) |>
   dplyr::filter(CPUE_NO_KM2_15 > 0, CPUE_NO_KM2_30 > 0)
 
-saveRDS(object = cpue_other, file = here::here("analysis", "somerton_2002", "data", "cpue_other.rds"))
+saveRDS(object = cpue_other, file = here::here("data", "cpue_other.rds"))

@@ -112,7 +112,7 @@ p_map <-
     panel.grid = element_line(color = "grey80", linewidth = 0.2)
   )
 
-png(filename = here::here("analysis", "somerton_2002", "plots", "map_15_30_hauls.png"), width = 100, height = 80, units = "mm", res = 600)
+png(filename = here::here("plots", "map_15_30_hauls.png"), width = 100, height = 80, units = "mm", res = 600)
 print(p_map)
 dev.off()
 

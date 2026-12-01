@@ -9,7 +9,7 @@ library(stringr)
 
 # Tables and figures comparing fits to Somerton data
 
-output_dir <- here::here("analysis", "somerton_2002", "output")
+output_dir <- here::here("output")
 
 load(here::here(output_dir, "results_2002.rda"))
 
@@ -55,7 +55,7 @@ ols_table <-
 dplyr::select(ols_table, common_name, method, ratio, rmse, pbias) |>
   as.data.frame() |>
   xlsx::write.xlsx(
-    file = here::here("analysis", "somerton_2002", "plots", "ols_comparison_table.xlsx"),
+    file = here::here("plots", "ols_comparison_table.xlsx"),
     row.names = FALSE
   )
 
@@ -97,7 +97,7 @@ p_oos_2002 <-
     axis.title.x = element_blank()
   )
 
-png(filename = here::here("analysis", "somerton_2002", "plots", "pbias_2002_vs_other.png"),
+png(filename = here::here("plots", "pbias_2002_vs_other.png"),
     width = 80,
     height = 80,
     units = "mm",

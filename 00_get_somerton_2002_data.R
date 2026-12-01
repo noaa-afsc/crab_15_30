@@ -1,8 +1,9 @@
 # Get Somerton data
-library(sratio)
+library(sratio) # GitHub: Sean-Rohan-NOAA/sratio
 
 crab_species_codes <- c(68560, 68580, 69322)
 
+# Internal data connection for AFSC
 channel <- sratio::get_connected()
 
 somerton_hauls_1998 <- 
@@ -49,5 +50,5 @@ somerton_crab <-
                 VESSEL = factor(VESSEL),
                 SEX = factor(SEX)) # Make vessel a factor for models
 
-saveRDS(somerton_crab, here::here("analysis", "somerton_2002", "data", "somerton_crab.rds"))
-saveRDS(somerton_hauls_1998, here::here("analysis", "somerton_2002", "data", "somerton_hauls_1998.rds"))
+saveRDS(somerton_crab, here::here("data", "somerton_crab.rds"))
+saveRDS(somerton_hauls_1998, here::here("data", "somerton_hauls_1998.rds"))

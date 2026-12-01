@@ -9,8 +9,8 @@ library(here)
 
 # Load data ----
 
-cpue_other <- readRDS(here::here("analysis", "somerton_2002", "data", "cpue_other.rds"))
-cpue_1998 <- readRDS(here::here("analysis", "somerton_2002", "data", "cpue_1998.rds"))
+cpue_other <- readRDS(here::here("data", "cpue_other.rds"))
+cpue_1998 <- readRDS(here::here("data", "cpue_1998.rds"))
 
 
 # Model-fitting functions --------------------------------------------------------------------------
@@ -851,32 +851,6 @@ predict_fits <-
     
   }
 
-# classify_formula <- function(formula_str, term_char = "\u03B2") {
-#   
-#   if(is.na(formula_str)) {
-#     formula_str <- "~1"
-#   }
-#   
-#   has_no_intercept <- str_detect(formula_str, "~\\s*(0|\\-1)\\s*\\+")
-#   is_intercept_only <- str_detect(formula_str, "~\\s*1\\s*$")
-#   
-#   intercept_label <- if(is_intercept_only || !has_no_intercept) paste0(term_char, "0") else NULL
-#   
-#   powers <- str_extract_all(formula_str, "(?<=\\^)\\d+") %>% unlist() %>% as.numeric()
-#   
-#   poly_label <- NULL
-#   
-#   if(!is_intercept_only) {
-#     if(length(powers) > 0) {
-#       poly_label <- paste(paste0(term_char, 1:max(powers)), collapse = "+")
-#     } else {
-#       poly_label <- paste0(term_char, 1)
-#     }
-#   }
-#   
-#   return(paste(c(intercept_label, poly_label), collapse = "+"))
-# }
-
 
 # Diagnostics --------------------------------------------------------------------------------------
 make_aic_table <- 
@@ -934,12 +908,6 @@ make_aic_table <-
     results$pass_check[grepl(pattern = "ols", x = results$model_name)] <- TRUE
     
     results$delta_aic <- results$aic - min(results$aic, na.rm = TRUE)
-    
-    # results$model_label <- paste0(
-    #   str_remove_all(results$method, "\\d"), "(",
-    #   sapply(results$formula, classify_formula),"; ", 
-    #   sapply(results$disp, classify_formula, term_char = "\u03B3"), ")"
-    # )
     
     candidates <- results[results$delta_aic < 2, ]
     
@@ -1046,9 +1014,9 @@ draw_bootstrap_samples <-
 run_analysis <- 
   function(dat, dat_oos = NULL, common_name, subset_name, contrast_name = NULL) {
     
-    fits_dir <- here::here("analysis", "somerton_2002", "plots", paste0(subset_name, "_fits"))
-    dharma_dir <- here::here("analysis", "somerton_2002", "plots", paste0(subset_name, "_fits"), "dharma")
-    obs_pred_dir <- here::here("analysis", "somerton_2002", "plots", paste0(subset_name, "_fits"), "obs_pred_dir")
+    fits_dir <- here::here("plots", paste0(subset_name, "_fits"))
+    dharma_dir <- here::here("plots", paste0(subset_name, "_fits"), "dharma")
+    obs_pred_dir <- here::here("plots", paste0(subset_name, "_fits"), "obs_pred_dir")
     dir.create(fits_dir, showWarnings = FALSE)
     dir.create(dharma_dir, showWarnings = FALSE)
     dir.create(obs_pred_dir, showWarnings = FALSE)
@@ -1259,7 +1227,7 @@ for(kk in 1:nrow(set_species_2002)) {
   
 }
 
-save(results_2002, file = here::here("analysis", "somerton_2002", "output", "results_2002.rda"))
+save(results_2002, file = here::here("output", "results_2002.rda"))
   
 
 # All years (no twofold CV) ------------------------------------------------------------------------
@@ -1300,7 +1268,7 @@ for(kk in 1:nrow(set_species_all)) {
   
 }
 
-save(results_all, file = here::here("analysis", "somerton_2002", "output", "results_all.rda"))
+save(results_all, file = here::here("output", "results_all.rda"))
 
 
 # Fit 1998 (2CV: other years 2CV) ------------------------------------------------------------------
@@ -1323,7 +1291,7 @@ for(ll in 1:nrow(set_species_all)) {
   
 }
 
-save(results_1998, file = here::here("analysis", "somerton_2002", "output", "results_1998.rda"))
+save(results_1998, file = here::here("output", "results_1998.rda"))
 
 
 # Fit 1995 + 2021 to 2024 (2CV: 1998 2CV) ----------------------------------------------------------
@@ -1346,72 +1314,78 @@ for(ll in 1:nrow(set_species_all)) {
   
 }
 
-save(results_95_2124, file = here::here("analysis", "somerton_2002", "output", "results_95_2124.rda"))
+save(results_95_2124, file = here::here("output", "results_95_2124.rda"))
 
 # Fit 2021 to 2024 (2CV: 1998 + 1995 2CV) ----------------------------------------------------------
-# results_2124 <- vector(mode = "list", length = nrow(set_species_all))
-# names(results_2124) <- set_species_all$common_name
-# 
-# for(ll in 1:nrow(set_species_all)) {
-# 
-#   species_code <- set_species_all$species_code[ll]
-#   sex <- set_species_all$sex[ll]
-# 
-#   sel_dat <-
-#     cpue_other[cpue_other$SPECIES_CODE == species_code & cpue_other$SEX == sex & cpue_other$YEAR != 1995, ]
-# 
-#   sel_oos <-
-#     dplyr::bind_rows(
-#       cpue_other[cpue_other$SPECIES_CODE == species_code & cpue_other$SEX == sex & cpue_other$YEAR == 1995, ],
-#       cpue_1998[cpue_1998$SPECIES_CODE == species_code & cpue_1998$SEX == sex, ]
-#     )
-# 
-# 
-#   results_2124[[ll]] <-
-#     run_analysis(
-#       dat = sel_dat,
-#       dat_oos = sel_oos,
-#       common_name = set_species_all$common_name[ll],
-#       subset_name = "21to24",
-#       contrast_name = "21to24FitVs95to98"
-#     )
-# 
-# }
-# 
-# save(results_2124, file = here::here("analysis", "somerton_2002", "output", "results_21to24.rda"))
+results_2124 <- vector(mode = "list", length = nrow(set_species_all))
+names(results_2124) <- set_species_all$common_name
+
+for(ll in 1:nrow(set_species_all)) {
+
+  species_code <- set_species_all$species_code[ll]
+  sex <- set_species_all$sex[ll]
+
+  sel_dat <-
+    cpue_other[cpue_other$SPECIES_CODE == species_code & cpue_other$SEX == sex & cpue_other$YEAR != 1995, ]
+
+  sel_oos <-
+    dplyr::bind_rows(
+      cpue_other[cpue_other$SPECIES_CODE == species_code & cpue_other$SEX == sex & cpue_other$YEAR == 1995, ],
+      cpue_1998[cpue_1998$SPECIES_CODE == species_code & cpue_1998$SEX == sex, ]
+    )
+
+
+  results_2124[[ll]] <-
+    run_analysis(
+      dat = sel_dat,
+      dat_oos = sel_oos,
+      common_name = set_species_all$common_name[ll],
+      subset_name = "21to24",
+      contrast_name = "21to24FitVs95to98"
+    )
+
+}
+
+save(results_2124, file = here::here("output", "results_21to24.rda"))
 
 
 
 # Plot cross-year validation results ------------
 
-p_ols <-
+oos_table_1998 <- dplyr::bind_rows(lapply(results_1998, `[[`, "oos_table"))
+
+oos_table_ols_1998 <- oos_table_1998 |>
+  dplyr::filter(grepl("OLS", method))
+
+p_ols_1998 <-
   ggplot() +
-    geom_hline(yintercept = 0, linetype = 2) +
+  geom_hline(yintercept = 0, linetype = 2) +
   geom_point(
-    data = oos_table_ols,
-             mapping = aes(x = common_name, y = pbias, color = method), position = position_dodge(width = 0.5)
-    ) +
-    geom_errorbar(
-      data = oos_table_ols,
-      mapping = aes(
-        x = common_name, ymin = pbias_lci, ymax = pbias_uci, color = method
-      ),
-      position = position_dodge(width = 0.5),
-      width = 0
-    ) +
-    scale_y_continuous(name = "Total percentage error (%)") +
-    scale_color_colorblind(name = "Method") +
-    theme_bw() +
-    theme(axis.title.x = element_blank(),
-          legend.position = "inside",
-          legend.position.inside = c(0.22, 0.82),
-          axis.title.y = element_text(size = 9),
-          axis.text = element_text(size = 8),
-          legend.text = element_text(size = 8),
-          legend.title = element_text(size = 8))
+    data = oos_table_ols_1998,
+    mapping = aes(x = common_name, y = pbias, color = method), 
+    position = position_dodge(width = 0.5)
+  ) +
+  geom_errorbar(
+    data = oos_table_ols_1998,
+    mapping = aes(x = common_name, ymin = pbias_lci, ymax = pbias_uci, color = method),
+    position = position_dodge(width = 0.5),
+    width = 0
+  ) +
+  scale_y_continuous(name = "Total percentage error (%)") +
+  scale_color_colorblind(name = "Method") +
+  theme_bw() +
+  theme(
+    axis.title.x = element_blank(),
+    legend.position = "inside",
+    legend.position.inside = c(0.22, 0.82),
+    axis.title.y = element_text(size = 9),
+    axis.text = element_text(size = 8),
+    legend.text = element_text(size = 8),
+    legend.title = element_text(size = 8)
+  )
 
 png(
-  filename =  here::here(fits_dir, "PBIAS_OLS_other_years_from_1998.png"),
+  filename = here::here("plots", "1998_fits", "PBIAS_OLS_other_years_from_1998.png"),
   width = 80,
   height = 80, 
   res = 300, 
@@ -1442,7 +1416,7 @@ p_rmse_1998 <-
   )
 
 png(
-  filename = here::here("analysis", "somerton_2002", "plots", "1998_fits", "RMSE_OLS_other_years_from_1998.png"),
+  filename = here::here("plots", "1998_fits", "RMSE_OLS_other_years_from_1998.png"),
   width = 169,
   height = 60, 
   res = 300, 

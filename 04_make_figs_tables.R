@@ -8,9 +8,9 @@ library(ggpp)
 library(stringr)
 
 
-project_dir <- here::here("analysis", "somerton_2002")
+project_dir <- here::here()
 
-output_dir <- here::here("analysis", "somerton_2002", "output")
+output_dir <- here::here("output")
                          
 # Fits to 1998 data with both sexes in the same model (Somerton et al. (2002); validation with 1995+2021-2024
 load(here::here(output_dir, "results_2002.rda"))
@@ -320,7 +320,7 @@ used_models <- left_join(
 
 compare_perf_among_models$method_order <- factor(compare_perf_among_models$method_order, levels = used_models$method_order)
   
-xlsx::write.xlsx(all_rmse, file = here::here("analysis", "somerton_2002", "plots", "rmse_all_converged.xlsx"), row.names = FALSE)
+xlsx::write.xlsx(all_rmse, file = here::here("plots", "rmse_all_converged.xlsx"), row.names = FALSE)
 
 p_bias_method <- 
   ggplot() +
@@ -349,7 +349,7 @@ p_bias_method <-
         legend.position.inside = c(0.75, 0.3),
         legend.key.height = unit(3.5, "mm"))
 
-png(filename = here::here("analysis", "somerton_2002", "plots", "PBIAS_by_method_type_species.png"),
+png(filename = here::here("plots", "PBIAS_by_method_type_species.png"),
     width = 169,
     height = 169,
     units = "mm",
@@ -446,7 +446,7 @@ for(hh in 1:length(all_fits)) {
     ) +
     guides(color = guide_legend(nrow = 1, byrow = TRUE))
   
-  png(filename = here::here("analysis", "somerton_2002", "plots", paste0("fits_obs_by_species_method_", sel_common_name, ".png")),
+  png(filename = here::here("plots", paste0("fits_obs_by_species_method_", sel_common_name, ".png")),
       width = 254,
       height = 150,
       units = "mm",
@@ -465,7 +465,7 @@ for(hh in 1:length(all_fits)) {
 
 final_models <- 
   xlsx::read.xlsx(
-  file = here::here("analysis", "somerton_2002", "data", "best_models.xlsx"),
+  file = here::here("data", "best_models.xlsx"),
   sheetIndex = 1
 ) |>
   dplyr::inner_join(
@@ -486,7 +486,7 @@ xlsx::write.xlsx(
       w = format(round(w, 3), nsmall = 1)
     ) |>
     as.data.frame(),
-  file = here::here("analysis", "somerton_2002", "plots", "final_models.xlsx"),
+  file = here::here("plots", "final_models.xlsx"),
   row.names = FALSE
 )
 
@@ -585,7 +585,7 @@ best_fits |>
   ) |>
   as.data.frame() |>
   xlsx::write.xlsx(
-    file = here::here("analysis", "somerton_2002", "plots", "mean_fpc_by_species.xlsx"),
+    file = here::here("plots", "mean_fpc_by_species.xlsx"),
     row.names = FALSE
   )
 
@@ -706,7 +706,7 @@ p_obs_fit_multipanel <-
   ) +
   guides(color = guide_legend(nrow = 1, byrow = TRUE))
 
-png(filename = here::here("analysis", "somerton_2002", "plots", "fits_obs_by_year_method.png"),
+png(filename = here::here("plots", "fits_obs_by_year_method.png"),
     width = 254,
     height = 150,
     units = "mm",
@@ -766,7 +766,7 @@ p_multipanel_fpc <-
   )
 
 png(
-  filename = here::here("analysis", "somerton_2002", "plots", "fpc_fit_all_years.png"), 
+  filename = here::here("plots", "fpc_fit_all_years.png"), 
   width = 169, 
   height = 169,
   units = "mm",
@@ -823,7 +823,7 @@ p_fishing_power_multipanel <-
   )
 
 png(
-  filename = here::here("analysis", "somerton_2002", "plots", "fpc_fit_all_years_multipanel.png"), 
+  filename = here::here("plots", "fpc_fit_all_years_multipanel.png"), 
   width = 254, 
   height = 150,
   units = "mm",

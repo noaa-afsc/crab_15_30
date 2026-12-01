@@ -10,12 +10,12 @@ use_original_cpue_files = TRUE
 
 somerton_crab <- 
   readRDS(
-    file = here::here("analysis", "somerton_2002", "data", "somerton_crab.rds")
+    file = here::here("data", "somerton_crab.rds")
   )
 
 somerton_hauls_1998 <- 
   readRDS(
-    file = here::here("analysis", "somerton_2002", "data", "somerton_hauls_1998.rds")
+    file = here::here("data", "somerton_hauls_1998.rds")
   )
 
 # Calculate weighted mean carapace width (snow and Tanner) or length (RKC)
@@ -100,13 +100,13 @@ if(use_original_cpue_files) {
   # Load data from Somerton's archived files
   somerton_catch <- 
     rbind(
-      read.table(file = here::here("analysis", "somerton_2002", "data", "Cb2.txt"),
+      read.table(file = here::here("data", "Cb2.txt"),
                  header = TRUE, na.strings = ".") |>
         dplyr::mutate(SPECIES_CODE = 68560),
-      read.table(file = here::here("analysis", "somerton_2002", "data", "Co2.txt"),
+      read.table(file = here::here("data", "Co2.txt"),
                  header = TRUE, na.strings = ".") |>
         dplyr::mutate(SPECIES_CODE = 68580),
-      read.table(file = here::here("analysis", "somerton_2002", "data", "RK2.txt"),
+      read.table(file = here::here("data", "RK2.txt"),
                  header = TRUE, na.strings = ".") |>
         dplyr::mutate(SPECIES_CODE = 69322)
     ) |>
@@ -120,7 +120,7 @@ if(use_original_cpue_files) {
     tidyr::pivot_wider(values_from = "value", names_from = "TREATMENT", names_prefix = "COUNT_")
   
   somerton_effort <- 
-    read.table(file = here::here("analysis", "somerton_2002", "data", "Cb1.txt"),
+    read.table(file = here::here("data", "Cb1.txt"),
                header = TRUE, na.strings = ".") |>
     dplyr::select(TOW_PAIR = OBS, EFFORT15, EFFORT30, VESSEL) |>
     tidyr::pivot_longer(cols = c("EFFORT15", "EFFORT30")) |>
@@ -589,13 +589,13 @@ p2 <-
 
 print(p2)
 
-png(filename = here::here("analysis", "somerton_2002", "plots", "compare_somerton.png"),
+png(filename = here::here("plots", "compare_somerton.png"),
     width = 8, height = 3, units = "in", res = 300)
 print(p2)
 dev.off()
 
 write.csv(
   ratios, 
-  file = here::here("analysis", "somerton_2002", "plots", "ratio_estimates.csv"), 
+  file = here::here("plots", "ratio_estimates.csv"), 
   row.names = FALSE
 )

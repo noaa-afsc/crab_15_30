@@ -1,4 +1,6 @@
 # Didn't use GAMs because they led to unstable predictions for large values
+library(gamlss)
+
 
 # GAM functions --------------------------------------------------------------------------
 
@@ -351,8 +353,8 @@ run_gam_loocv <- function(model_list, dat, mapper, ...) {
 run_gam_analysis <- 
   function(dat, dat_oos = NULL, common_name, subset_name, contrast_name = NULL) {
     
-    fits_dir <- here::here("analysis", "somerton_2002", "plots", paste0(subset_name, "_gamlss_fits"))
-    obs_pred_dir <- here::here("analysis", "somerton_2002", "plots", paste0(subset_name, "_gamlss_fits"), "obs_pred_dir")
+    fits_dir <- here::here("plots", paste0(subset_name, "_gamlss_fits"))
+    obs_pred_dir <- here::here("plots", paste0(subset_name, "_gamlss_fits"), "obs_pred_dir")
     dir.create(fits_dir, showWarnings = FALSE)
     dir.create(obs_pred_dir, showWarnings = FALSE)
     
@@ -506,7 +508,7 @@ for(kk in 1:nrow(set_species_2002)) {
   
 }
 
-save(results_2002, file = here::here("analysis", "somerton_2002", "output", "results_2002.rda"))
+save(results_2002, file = here::here("output", "results_2002.rda"))
 
 
 # All years (no twofold CV) ------------------------------------------------------------------------
@@ -547,7 +549,7 @@ for(kk in 1:nrow(set_species_all)) {
   
 }
 
-save(results_all, file = here::here("analysis", "somerton_2002", "output", "results_all.rda"))
+save(results_all, file = here::here("output", "results_all.rda"))
 
 
 # Fit 1998 (2CV: other years 2CV) ------------------------------------------------------------------
@@ -570,7 +572,7 @@ for(ll in 1:nrow(set_species_all)) {
   
 }
 
-save(results_1998, file = here::here("analysis", "somerton_2002", "output", "results_1998.rda"))
+save(results_1998, file = here::here("output", "results_1998.rda"))
 
 
 # Fit 1995 + 2021 to 2024 (2CV: 1998 2CV) ----------------------------------------------------------
@@ -593,7 +595,7 @@ for(ll in 1:nrow(set_species_all)) {
   
 }
 
-save(results_95_2124, file = here::here("analysis", "somerton_2002", "output", "results_95_2124.rda"))
+save(results_95_2124, file = here::here("output", "results_95_2124.rda"))
 
 
 

@@ -3,8 +3,8 @@ library(dplyr)
 
 # Load data ----
 
-cpue_other <- readRDS(here::here("analysis", "somerton_2002", "data", "cpue_other.rds"))
-cpue_1998 <- readRDS(here::here("analysis", "somerton_2002", "data", "cpue_1998.rds"))
+cpue_other <- readRDS(here::here("data", "cpue_other.rds"))
+cpue_1998 <- readRDS(here::here("data", "cpue_1998.rds"))
 
 
 haul_summary_table <- 
@@ -45,6 +45,6 @@ haul_summary_table <-
 
 write.csv(
   haul_summary_table,
-  file = here::here("analysis", "somerton_2002", "plots", "cpue_summary_table.csv"),
+  file = here::here("plots", "cpue_summary_table.csv"),
   row.names = FALSE
   )

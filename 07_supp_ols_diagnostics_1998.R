@@ -6,7 +6,7 @@ library(ggplot2)
 library(dplyr)
 library(ggthemes)
 
-load(here::here("analysis", "somerton_2002", "output", "results_2002.rda"))
+load(here::here("output", "results_2002.rda"))
 
 unique_name <- names(results_2002)
 
@@ -51,7 +51,7 @@ for(uu in unique_name) {
   
   
   png(
-    filename = here::here("analysis", "somerton_2002", "plots", "2002_fits", paste0("OLS_diagnostics_", uu, ".png")),
+    filename = here::here("plots", "2002_fits", paste0("OLS_diagnostics_", uu, ".png")),
     width = 169,
     height = 169,
     units = "mm",
@@ -65,6 +65,3 @@ for(uu in unique_name) {
   dev.off()
   
 }
-
-
-
