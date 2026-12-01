@@ -9,14 +9,15 @@ This repository contains code and data for an analysis comparing numerical catch
 ## Repository Structure
 
 ```text
-├── 0_run.R          # Master script that executes analysis scripts in sequence
-├── ##_[file].R      # Sequential data preparation and analysis scripts
-├── data/            # Raw and formatted survey datasets
-│   ├── *.txt
-│   ├── somerton_hauls_1998.rds
-│   ├── cpue_1998.rds
-│   └── cpue_other.rds
-├── output/          # Model outputs and predictions
-│   ├── README_output_files.txt
-│   └── Output structure.docx
-└── plots/           # Figures, tables, and model diagnostic plots
+├── 0_run.R                     # Script that executes analysis in sequence
+├── ##_[file].R                 # Sequential data preparation and analysis scripts
+├── data/                       # Raw and formatted survey datasets
+│   ├── *.txt                   # Archived data files from Somerton et al. (2002)
+│   ├── somerton_hauls_1998.rds # Prepared haul data from 1998 hauls in Somerton et al (2002)
+│   ├── cpue_1998.rds           # Prepared CPUE data from 1998 hauls in Somerton et al (2002)
+│   └── cpue_other.rds          # Prepared CPUE data from 1995 (Goddard, 1997) and 2021-2024 hauls
+├── output/                     # Model outputs and predictions
+│   ├── README_output_files.txt # Description of output files
+│   ├── Output structure.docx   # Additional description of output files
+│   └── *.rda                   # Model fits and predictions for models fit to subsets of data
+└── plots/                      # Figures, tables, and model diagnostic plots
