@@ -357,6 +357,17 @@ png(filename = here::here("plots", "PBIAS_by_method_type_species.png"),
 print(p_bias_method)
 dev.off()
 
+ragg::agg_tiff(
+  filename    = here::here("plots", "Fig3_PBIAS_by_method_type_species.tiff"),
+  width = 169,
+  height = 169,
+  units       = "mm",
+  res         = 800,
+  compression = "lzw"
+)
+print(p_bias_method)
+dev.off()
+
 do.call(what = rbind, rmse_all) |>
   dplyr::filter(method == "OLS mean")
 
@@ -714,6 +725,18 @@ png(filename = here::here("plots", "fits_obs_by_year_method.png"),
 print(p_obs_fit_multipanel)
 dev.off()
 
+ragg::agg_tiff(
+  filename    = here::here("plots", "Fig4_fits_obs_by_year_method.tiff"),
+  width = 254,
+  height = 150,
+  units  = "mm",
+  res    = 800,
+  compression = "lzw"
+)
+print(p_obs_fit_multipanel)
+dev.off()
+
+
 
 p_fishing_power <- 
   ggplot() +
@@ -830,4 +853,15 @@ png(
   res = 600
 )
 print(p_fishing_power_multipanel)
+dev.off()
+
+ragg::agg_tiff(
+  filename    = here::here("plots", "Fig5_fpc_fit_all_years_multipanel.tiff"),
+  width = 254, 
+  height = 150,
+  units       = "mm",
+  res         = 800,
+  compression = "lzw"
+)
+print(p_oos_2002)
 dev.off()

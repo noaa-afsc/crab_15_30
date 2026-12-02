@@ -104,3 +104,15 @@ png(filename = here::here("plots", "pbias_2002_vs_other.png"),
     res = 600)
 print(p_oos_2002)
 dev.off()
+
+
+ragg::agg_tiff(
+  filename    = here::here("plots", "Fig2_pbias_2002_vs_other.tiff"),
+  width       = 80,
+  height      = 80,
+  units       = "mm",
+  res         = 800,
+  compression = "lzw"
+)
+print(p_oos_2002)
+dev.off()

@@ -116,3 +116,14 @@ png(filename = here::here("plots", "map_15_30_hauls.png"), width = 100, height =
 print(p_map)
 dev.off()
 
+ragg::agg_tiff(
+  filename    = here::here("plots", "Fig1_map_15_30_hauls.png.tiff"),
+  width       = 90,
+  height      = 72,
+  units       = "mm",
+  res         = 800,
+  compression = "lzw"
+)
+print(p_map)
+dev.off()
+
