@@ -127,3 +127,11 @@ ragg::agg_tiff(
 print(p_map)
 dev.off()
 
+pdf(
+  file   = here::here("plots", "Fig1_map_15_30_hauls.pdf"),
+  width  = 90 / 25.4, # ~3.54 inches
+  height = 72 / 25.4  # ~2.83 inches
+)
+print(p_map)
+dev.off()
+

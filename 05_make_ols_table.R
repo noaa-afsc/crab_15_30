@@ -116,3 +116,11 @@ ragg::agg_tiff(
 )
 print(p_oos_2002)
 dev.off()
+
+pdf(
+  file   = here::here("plots", "Fig2_pbias_2002_vs_other.pdf"),
+  width  = 80 / 25.4,
+  height = 80 / 25.4
+)
+print(p_oos_2002)
+dev.off()

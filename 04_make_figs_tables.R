@@ -368,6 +368,14 @@ ragg::agg_tiff(
 print(p_bias_method)
 dev.off()
 
+pdf(
+  file   = here::here("plots", "Fig3_PBIAS_by_method_type_species.pdf"),
+  width  = 169 / 25.4,
+  height = 169 / 25.4
+)
+print(p_bias_method)
+dev.off()
+
 do.call(what = rbind, rmse_all) |>
   dplyr::filter(method == "OLS mean")
 
@@ -736,6 +744,13 @@ ragg::agg_tiff(
 print(p_obs_fit_multipanel)
 dev.off()
 
+pdf(
+  file   = here::here("plots", "Fig4_fits_obs_by_year_method.pdf"),
+  width  = 254 / 25.4,
+  height = 150 / 25.4
+)
+print(p_obs_fit_multipanel)
+dev.off()
 
 
 p_fishing_power <- 
@@ -863,5 +878,13 @@ ragg::agg_tiff(
   res         = 800,
   compression = "lzw"
 )
-print(p_oos_2002)
+print(p_fishing_power_multipanel)
+dev.off()
+
+pdf(
+  file   = here::here("plots", "Fig5_fpc_fit_all_years_multipanel.pdf"),
+  width  = 254 / 25.4,
+  height = 150 / 25.4
+)
+print(p_fishing_power_multipanel)
 dev.off()
